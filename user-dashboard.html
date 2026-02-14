@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Studio - Groww Creative</title>
+  <meta name="description" content="Manage your writing serials, track subscriber engagement, and monitor revenue.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = { 
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'wood': '#d97706', // Amber/Gold brand color
+            'wood-dark': '#b45309',
+            'stone-dark': '#1c1917',
+            'stone-light': '#292524',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    .dark ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .dark ::-webkit-scrollbar-thumb { background: #44403c; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    
+    /* Sidebar Transition */
+    .sidebar-transition {
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [dir="rtl"] #sidebar { left: auto; right: 0; }
+    [dir="rtl"] #sidebar.sidebar-closed { transform: translateX(100%); }
+    [dir="rtl"] .flex-1.lg\:ml-64 { margin-left: 0; margin-right: 16rem; }
+    [dir="ltr"] #sidebar.sidebar-closed { transform: translateX(-100%); }
+    
+    .font-serif { font-family: 'Merriweather', serif; }
+  </style>
+</head>
+<body class="font-sans antialiased bg-stone-50 dark:bg-stone-950 text-stone-800 dark:text-stone-100 transition-colors duration-300">
+
+  <div class="flex h-screen overflow-hidden">
+
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm transition-opacity opacity-0"></div>
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-stone-900 text-white sidebar-closed lg:!translate-x-0 sidebar-transition shadow-2xl flex flex-col border-r border-stone-800">
+      
+      <div class="h-16 md:h-20 flex items-center justify-center border-b border-stone-800 px-6 shrink-0 bg-stone-950">
+        <a href="index.html" class="flex items-center space-x-2">
+          <span class="text-2xl font-bold tracking-tight">Groww <span class="text-amber-500 font-serif italic">Creative</span></span>
+        </a>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-6 px-3 space-y-1.5">
+        
+        <p class="px-4 text-xs font-bold text-stone-500 uppercase tracking-wider mb-3">Studio</p>
+        
+        <a href="user-dashboard.html" class="flex items-center space-x-3 px-4 py-3 text-stone-400 hover:bg-stone-800 hover:text-white rounded-xl transition-all duration-300 group">
+          <i class="fas fa-th-large w-5 text-center group-hover:text-amber-500 transition-colors"></i>
+          <span class="font-medium">Dashboard</span>
+        </a>
+
+        <a href="serials.html" class="flex items-center space-x-3 px-4 py-3 text-stone-400 hover:bg-stone-800 hover:text-white rounded-xl transition-all duration-300 group">
+          <i class="fas fa-book-open w-5 text-center group-hover:text-amber-500 transition-colors"></i>
+          <span class="font-medium">My Serials</span>
+        </a>
+
+        <a href="drafts.html" class="flex items-center space-x-3 px-4 py-3 text-stone-400 hover:bg-stone-800 hover:text-white rounded-xl transition-all duration-300 group">
+          <i class="fas fa-edit w-5 text-center group-hover:text-amber-500 transition-colors"></i>
+          <span class="font-medium">Drafts</span>
+          <span class="ml-auto bg-stone-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">2</span>
+        </a>
+
+        <p class="px-4 text-xs font-bold text-stone-500 uppercase tracking-wider mt-8 mb-3">Audience</p>
+
+        <a href="subscribers.html" class="flex items-center space-x-3 px-4 py-3 text-stone-400 hover:bg-stone-800 hover:text-white rounded-xl transition-all duration-300 group">
+          <i class="fas fa-users w-5 text-center group-hover:text-amber-500 transition-colors"></i>
+          <span class="font-medium">Subscribers</span>
+        </a>
+
+        <a href="comments.html" class="flex items-center space-x-3 px-4 py-3 text-stone-400 hover:bg-stone-800 hover:text-white rounded-xl transition-all duration-300 group">
+          <i class="fas fa-comments w-5 text-center group-hover:text-amber-500 transition-colors"></i>
+          <span class="font-medium">Comments</span>
+          <span class="ml-auto bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">12</span>
+        </a>
+
+        <p class="px-4 text-xs font-bold text-stone-500 uppercase tracking-wider mt-8 mb-3">Monetization</p>
+
+        <a href="payouts.html" class="flex items-center space-x-3 px-4 py-3 text-stone-400 hover:bg-stone-800 hover:text-white rounded-xl transition-all duration-300 group">
+          <i class="fas fa-wallet w-5 text-center group-hover:text-amber-500 transition-colors"></i>
+          <span class="font-medium">Payouts</span>
+        </a>
+
+        <a href="settings.html" class="flex items-center space-x-3 px-4 py-3 text-stone-400 hover:bg-stone-800 hover:text-white rounded-xl transition-all duration-300 group">
+          <i class="fas fa-cog w-5 text-center group-hover:text-amber-500 transition-colors"></i>
+          <span class="font-medium">Settings</span>
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-stone-800 bg-stone-950">
+        <div class="flex items-center space-x-3 p-2 rounded-xl hover:bg-stone-800 transition-colors cursor-pointer">
+          <div class="w-9 h-9 rounded-full bg-amber-600 flex items-center justify-center text-white font-bold border border-amber-500/50 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" class="w-full h-full object-cover">
+          </div>
+          <div class="overflow-hidden">
+            <p class="text-sm font-semibold text-white truncate">Sarah J.</p>
+            <p class="text-xs text-stone-400 truncate">Premium Author</p>
+          </div>
+          <a href="login.html" class="fas fa-sign-out-alt ltr:ml-auto rtl:mr-auto text-xs text-stone-500 hover:text-amber-500"></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col lg:ml-64 min-w-0 transition-all duration-300">
+      
+      <header class="h-16 md:h-20 bg-white dark:bg-stone-900 shadow-sm border-b border-stone-200 dark:border-stone-800 flex items-center justify-between px-4 md:px-8 z-30 sticky top-0">
+        
+        <div class="flex items-center gap-4">
+          <button id="sidebar-toggle" class="lg:hidden p-2 ltr:-ml-2 rtl:-mr-2 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg transition-colors focus:outline-none">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+          <h2 class="text-lg md:text-xl font-bold text-stone-800 dark:text-white truncate font-serif">Creator Studio</h2>
+        </div>
+
+        <div class="flex items-center gap-2 md:gap-4">
+          
+          <div class="hidden md:flex relative group">
+            <input type="text" placeholder="Search chapters, fans..." class="ltr:pl-10 rtl:pr-10 ltr:pr-4 rtl:pl-4 py-2 bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 w-48 lg:w-64 transition-all border border-transparent focus:bg-white dark:focus:bg-stone-700">
+            <i class="fas fa-search absolute ltr:left-3 rtl:right-3 top-2.5 text-stone-400 group-focus-within:text-amber-500 transition-colors"></i>
+          </div>
+
+          <button id="rtl-toggle" class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 flex items-center justify-center text-stone-600 dark:text-stone-300 transition-all focus:outline-none font-bold text-xs" title="Toggle RTL">
+            <span id="rtl-text">RTL</span>
+          </button>
+
+          <button id="theme-toggle" class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 flex items-center justify-center text-stone-600 dark:text-amber-500 transition-all focus:outline-none">
+            <i class="fas fa-moon dark:hidden text-sm md:text-base"></i>
+            <i class="fas fa-sun hidden dark:inline text-sm md:text-base"></i>
+          </button>
+
+          <div class="relative">
+             <div class="w-2 h-2 bg-red-500 rounded-full absolute top-0 right-0 border-2 border-white dark:border-stone-900"></div>
+             <i class="fas fa-bell text-stone-600 dark:text-stone-300 text-lg mx-2"></i>
+          </div>
+
+        </div>
+      </header>
+
+      <main class="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8 scroll-smooth">
+        
+        <div class="bg-gradient-to-r from-amber-600 to-orange-700 rounded-2xl p-6 mb-8 text-white shadow-xl relative overflow-hidden">
+           <div class="relative z-10">
+             <h2 class="text-2xl font-bold mb-2">Welcome Back, Sarah!</h2>
+             <p class="text-amber-100 mb-6">You have <span class="font-bold text-white">124</span> new subscribers this week. Your latest serial "The Glass Spire" is trending.</p>
+             <div class="flex space-x-3">
+               <button class="bg-white text-amber-600 px-5 py-2.5 rounded-lg font-bold text-sm hover:bg-amber-50 transition shadow-md">
+                 <i class="fas fa-plus mr-2"></i>New Chapter
+               </button>
+               <button class="bg-amber-800/50 backdrop-blur-sm text-white border border-white/20 px-5 py-2.5 rounded-lg font-bold text-sm hover:bg-amber-800 transition">
+                 <i class="fas fa-chart-line mr-2"></i>Analytics
+               </button>
+             </div>
+           </div>
+           <i class="fas fa-pen-nib absolute -right-6 -bottom-6 text-9xl text-white opacity-10 transform -rotate-12"></i>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-8">
+          
+          <div class="bg-white dark:bg-stone-900 rounded-2xl p-5 md:p-6 shadow-sm border border-stone-200 dark:border-stone-800 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <p class="text-sm text-stone-500 dark:text-stone-400 font-medium">Monthly Earnings</p>
+                <h3 class="text-2xl font-bold text-stone-900 dark:text-white mt-1">$3,240</h3>
+              </div>
+              <div class="p-3 bg-green-100 dark:bg-green-900/30 rounded-xl">
+                <i class="fas fa-dollar-sign text-green-600 text-lg"></i>
+              </div>
+            </div>
+            <div class="flex items-center text-xs">
+              <span class="text-green-600 dark:text-green-400 flex items-center font-bold bg-green-100 dark:bg-green-900/30 px-2 py-0.5 rounded-full">
+                <i class="fas fa-arrow-up ltr:mr-1 rtl:ml-1"></i> 12%
+              </span>
+              <span class="text-stone-400 ltr:ml-2 rtl:mr-2">vs last month</span>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-stone-900 rounded-2xl p-5 md:p-6 shadow-sm border border-stone-200 dark:border-stone-800 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <p class="text-sm text-stone-500 dark:text-stone-400 font-medium">Active Subscribers</p>
+                <h3 class="text-2xl font-bold text-stone-900 dark:text-white mt-1">1,850</h3>
+              </div>
+              <div class="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-xl">
+                <i class="fas fa-users text-blue-600 text-lg"></i>
+              </div>
+            </div>
+            <div class="flex items-center text-xs">
+              <span class="text-blue-600 dark:text-blue-400 font-medium">+45 today</span>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-stone-900 rounded-2xl p-5 md:p-6 shadow-sm border border-stone-200 dark:border-stone-800 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <p class="text-sm text-stone-500 dark:text-stone-400 font-medium">30-Day Reads</p>
+                <h3 class="text-2xl font-bold text-stone-900 dark:text-white mt-1">45.2k</h3>
+              </div>
+              <div class="p-3 bg-indigo-100 dark:bg-indigo-900/30 rounded-xl">
+                <i class="fas fa-eye text-indigo-600 text-lg"></i>
+              </div>
+            </div>
+            <div class="flex items-center text-xs">
+              <span class="text-green-600 dark:text-green-400 flex items-center font-bold bg-green-100 dark:bg-green-900/30 px-2 py-0.5 rounded-full">
+                <i class="fas fa-arrow-up ltr:mr-1 rtl:ml-1"></i> 5%
+              </span>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-stone-900 rounded-2xl p-5 md:p-6 shadow-sm border border-stone-200 dark:border-stone-800 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <p class="text-sm text-stone-500 dark:text-stone-400 font-medium">Comments</p>
+                <h3 class="text-2xl font-bold text-stone-900 dark:text-white mt-1">28</h3>
+              </div>
+              <div class="p-3 bg-red-100 dark:bg-red-900/30 rounded-xl">
+                <i class="fas fa-comment-dots text-red-600 text-lg"></i>
+              </div>
+            </div>
+            <div class="flex items-center text-xs">
+              <span class="text-red-600 dark:text-red-400 font-medium bg-red-50 dark:bg-red-900/20 px-2 py-0.5 rounded-full">8 Unread</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
+          <div class="bg-white dark:bg-stone-900 p-4 md:p-6 rounded-2xl shadow-sm border border-stone-200 dark:border-stone-800">
+            <h3 class="text-lg font-bold text-stone-900 dark:text-white mb-4">Subscriber Growth</h3>
+            <div class="relative h-64 w-full">
+              <canvas id="revenueChart"></canvas>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-stone-900 p-4 md:p-6 rounded-2xl shadow-sm border border-stone-200 dark:border-stone-800">
+            <h3 class="text-lg font-bold text-stone-900 dark:text-white mb-4">Audience Tiers</h3>
+            <div class="relative h-64 w-full flex justify-center">
+              <canvas id="projectChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-stone-900 rounded-2xl shadow-sm border border-stone-200 dark:border-stone-800 overflow-hidden mb-8">
+          <div class="p-5 md:p-6 flex items-center justify-between border-b border-stone-200 dark:border-stone-800">
+            <h3 class="text-lg font-bold text-stone-900 dark:text-white">Recent Chapters</h3>
+            <button class="text-sm text-amber-600 hover:text-amber-700 font-semibold transition-colors">View All</button>
+          </div>
+          
+          <div class="overflow-x-auto">
+            <table class="w-full text-left rtl:text-right whitespace-nowrap">
+              <thead>
+                <tr class="bg-stone-50 dark:bg-stone-800/50 text-stone-500 dark:text-stone-400 text-xs uppercase tracking-wider">
+                  <th class="px-6 py-4 font-semibold">Chapter Title</th>
+                  <th class="px-6 py-4 font-semibold">Serial</th>
+                  <th class="px-6 py-4 font-semibold">Published</th>
+                  <th class="px-6 py-4 font-semibold">Reads</th>
+                  <th class="px-6 py-4 font-semibold ltr:text-right rtl:text-left">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 dark:divide-stone-800 text-sm">
+                
+                <tr class="hover:bg-stone-50 dark:hover:bg-stone-800/50 transition-colors">
+                  <td class="px-6 py-4">
+                    <p class="font-semibold text-stone-800 dark:text-white">Ch. 24: The Reveal</p>
+                  </td>
+                  <td class="px-6 py-4 text-stone-600 dark:text-stone-300">The Glass Spire</td>
+                  <td class="px-6 py-4 text-stone-600 dark:text-stone-300">Oct 24, 2026</td>
+                  <td class="px-6 py-4 font-medium text-stone-900 dark:text-white">1,240</td>
+                  <td class="px-6 py-4 ltr:text-right rtl:text-left">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                      Published
+                    </span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-stone-50 dark:hover:bg-stone-800/50 transition-colors">
+                  <td class="px-6 py-4">
+                    <p class="font-semibold text-stone-800 dark:text-white">Ch. 25: Cliffhanger</p>
+                  </td>
+                  <td class="px-6 py-4 text-stone-600 dark:text-stone-300">The Glass Spire</td>
+                  <td class="px-6 py-4 text-stone-600 dark:text-stone-300">Scheduled (Oct 31)</td>
+                  <td class="px-6 py-4 font-medium text-stone-900 dark:text-white">-</td>
+                  <td class="px-6 py-4 ltr:text-right rtl:text-left">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400">
+                      Scheduled
+                    </span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-stone-50 dark:hover:bg-stone-800/50 transition-colors">
+                  <td class="px-6 py-4">
+                    <p class="font-semibold text-stone-800 dark:text-white">Prologue</p>
+                  </td>
+                  <td class="px-6 py-4 text-stone-600 dark:text-stone-300">Cyberpunk 2099</td>
+                  <td class="px-6 py-4 text-stone-600 dark:text-stone-300">Draft</td>
+                  <td class="px-6 py-4 font-medium text-stone-900 dark:text-white">-</td>
+                  <td class="px-6 py-4 ltr:text-right rtl:text-left">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-100 text-stone-800 dark:bg-stone-700 dark:text-stone-300">
+                      Draft
+                    </span>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // --- RTL/LTR Toggle Logic ---
+    const rtlToggle = document.getElementById('rtl-toggle');
+    const rtlText = document.getElementById('rtl-text');
+    const html = document.documentElement;
+    const mainContent = document.querySelector('.flex-1.lg\\:ml-64');
+
+    if (localStorage.getItem('direction') === 'rtl') {
+      html.setAttribute('dir', 'rtl');
+      rtlText.textContent = 'LTR';
+      if (mainContent) {
+        mainContent.classList.remove('lg:ml-64');
+        mainContent.classList.add('lg:mr-64');
+      }
+    } else {
+      html.setAttribute('dir', 'ltr');
+      rtlText.textContent = 'RTL';
+    }
+
+    rtlToggle.addEventListener('click', () => {
+      const currentDir = html.getAttribute('dir');
+      if (currentDir === 'ltr') {
+        html.setAttribute('dir', 'rtl');
+        localStorage.setItem('direction', 'rtl');
+        rtlText.textContent = 'LTR';
+        if (mainContent) {
+          mainContent.classList.remove('lg:ml-64');
+          mainContent.classList.add('lg:mr-64');
+        }
+      } else {
+        html.setAttribute('dir', 'ltr');
+        localStorage.setItem('direction', 'ltr');
+        rtlText.textContent = 'RTL';
+        if (mainContent) {
+          mainContent.classList.remove('lg:mr-64');
+          mainContent.classList.add('lg:ml-64');
+        }
+      }
+    });
+
+    // --- Responsive Sidebar Logic ---
+    const sidebar = document.getElementById('sidebar');
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const overlay = document.getElementById('sidebar-overlay');
+    
+    function toggleSidebar() {
+      const isClosed = sidebar.classList.contains('sidebar-closed');
+      if (isClosed) {
+        sidebar.classList.remove('sidebar-closed');
+        overlay.classList.remove('hidden');
+        setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+      } else {
+        sidebar.classList.add('sidebar-closed');
+        overlay.classList.add('opacity-0');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+      }
+    }
+
+    sidebarToggle.addEventListener('click', toggleSidebar);
+    overlay.addEventListener('click', toggleSidebar);
+
+    // --- Dark Mode Logic ---
+    const themeToggle = document.getElementById('theme-toggle');
+
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      html.classList.add('dark');
+    } else {
+      html.classList.remove('dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      if (html.classList.contains('dark')) {
+        localStorage.setItem('theme', 'dark');
+        updateCharts(true);
+      } else {
+        localStorage.setItem('theme', 'light');
+        updateCharts(false);
+      }
+    });
+
+    // --- Chart.js Config ---
+    let revenueChart, projectChart;
+
+    function initCharts() {
+      const isDark = html.classList.contains('dark');
+      const textColor = isDark ? '#a8a29e' : '#57534e';
+      const gridColor = isDark ? '#292524' : '#e7e5e4';
+
+      // Subscriber Growth Chart
+      const ctx1 = document.getElementById('revenueChart').getContext('2d');
+      revenueChart = new Chart(ctx1, {
+        type: 'line',
+        data: {
+          labels: ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+          datasets: [{
+            label: 'New Subscribers',
+            data: [50, 80, 120, 140, 160, 185],
+            borderColor: '#d97706',
+            backgroundColor: 'rgba(217, 119, 6, 0.1)',
+            tension: 0.4,
+            fill: true,
+            pointBackgroundColor: '#d97706',
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { grid: { color: gridColor }, ticks: { color: textColor } },
+            x: { grid: { display: false }, ticks: { color: textColor } }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+
+      // Audience Tiers Chart
+      const ctx2 = document.getElementById('projectChart').getContext('2d');
+      projectChart = new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: ['Free Readers', 'Gold Tier', 'Platinum Tier'],
+          datasets: [{
+            data: [70, 20, 10],
+            backgroundColor: ['#e5e5e5', '#d97706', '#78350f'],
+            borderWidth: 0,
+            hoverOffset: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { color: textColor, padding: 20, usePointStyle: true } }
+          }
+        }
+      });
+    }
+
+    function updateCharts(isDark) {
+      const textColor = isDark ? '#a8a29e' : '#57534e';
+      const gridColor = isDark ? '#292524' : '#e7e5e4';
+
+      if(revenueChart) {
+        revenueChart.options.scales.y.grid.color = gridColor;
+        revenueChart.options.scales.y.ticks.color = textColor;
+        revenueChart.options.scales.x.ticks.color = textColor;
+        revenueChart.update();
+      }
+      if(projectChart) {
+        projectChart.options.plugins.legend.labels.color = textColor;
+        projectChart.data.datasets[0].backgroundColor[0] = isDark ? '#292524' : '#e5e5e5';
+        projectChart.update();
+      }
+    }
+
+    window.addEventListener('load', initCharts);
+    
+    window.addEventListener('resize', () => {
+       if (window.innerWidth >= 1024) {
+         sidebar.classList.remove('sidebar-closed');
+         overlay.classList.add('hidden', 'opacity-0');
+       } else {
+         if (!overlay.classList.contains('hidden')) {
+         } else {
+           sidebar.classList.add('sidebar-closed');
+         }
+       }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found - Groww Creative</title>
+  <meta name="description" content="The page you are looking for could not be found.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = { 
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'indigo-custom': '#312e81',
+            'paper': '#d97706', 
+            'paper-dark': '#b45309',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; }
+
+    /* Paper/Parchment Texture Overlay */
+    .texture-pattern {
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    html { scroll-behavior: smooth; }
+    .font-serif { font-family: 'Merriweather', serif; }
+  </style>
+</head>
+<body class="font-sans antialiased transition-colors duration-300 bg-stone-50 dark:bg-stone-900 flex flex-col min-h-screen">
+
+  <nav class="bg-gradient-to-r from-stone-900 via-stone-800 to-stone-900 fixed w-full top-0 z-50 shadow-lg" style="background: linear-gradient(to right, #1c1917, #292524, #1c1917);">
+    <div class="max-w-[1400px] mx-auto nav-container px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+
+        <div class="flex-shrink-0">
+          <a href="index.html" class="flex items-center space-x-3">
+            <div class="flex flex-col">
+              <span class="text-2xl font-bold text-white nav-logo-text">Groww <span class="text-amber-500 font-serif italic">Creative</span></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="hidden xl:flex items-center justify-center flex-1 nav-menu-container mx-8">
+          <div class="flex items-center space-x-1">
+
+            <div class="relative group">
+             
+              <div class="absolute right-0 mt-2 w-56 bg-white dark:bg-stone-800 rounded-md shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2 z-50">
+                <a href="admin-dashboard.html" class="block px-4 py-3 text-stone-700 dark:text-stone-300 hover:bg-amber-50 dark:hover:bg-stone-700 hover:text-amber-600 transition duration-300 rounded-t-md">
+                  <i class="fas fa-user-shield mr-2"></i>Admin Dashboard
+                </a>
+                <a href="user-dashboard.html" class="block px-4 py-3 text-stone-700 dark:text-stone-300 hover:bg-amber-50 dark:hover:bg-stone-700 hover:text-amber-600 transition duration-300 rounded-b-md">
+                  <i class="fas fa-user-edit mr-2"></i>Author Dashboard
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="hidden xl:flex items-center space-x-1.5 lg:space-x-2">
+         
+          <button id="rtl-toggle" class="nav-icon-button w-10 h-10 rounded-full bg-white bg-opacity-10 hover:bg-opacity-20 flex items-center justify-center text-white transition duration-300 text-xs font-semibold" title="Toggle RTL">
+            RTL
+          </button>
+          <button id="theme-toggle" class="nav-icon-button w-10 h-10 rounded-full bg-white bg-opacity-10 hover:bg-opacity-20 flex items-center justify-center text-white transition duration-300" title="Toggle Theme">
+            <i class="fas fa-moon dark:hidden text-sm"></i>
+            <i class="fas fa-sun hidden dark:inline text-sm"></i>
+          </button>
+        </div>
+
+        <div class="xl:hidden flex items-center">
+          <button id="mobile-menu-button" class="text-white hover:text-amber-400 focus:outline-none p-3 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-300">
+            <svg class="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 6h18M3 12h18M3 18h18"></path>
+              <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden xl:hidden bg-stone-800 border-t border-white border-opacity-10">
+      <div class="px-4 pt-2 pb-4 space-y-1 max-h-[calc(100vh-80px)] overflow-y-auto">
+        
+       
+            <button id="mobile-dashboard-dropdown" class="w-full flex items-center justify-between px-4 py-3 text-white hover:bg-white hover:bg-opacity-10 rounded-lg transition duration-300">
+              <span class="text-sm font-medium">Client Portal</span>
+              <i class="fas fa-chevron-down text-xs transition-transform duration-300" id="mobile-dashboard-icon"></i>
+            </button>
+            <div id="mobile-dashboard-menu" class="hidden pl-4 mt-1 space-y-1">
+              <a href="admin-dashboard.html" class="block px-4 py-2 text-white text-opacity-80 hover:bg-white hover:bg-opacity-10 rounded-lg transition duration-300 text-sm">
+                 <i class="fas fa-user-shield mr-2"></i>Admin Dashboard
+              </a>
+              <a href="user-dashboard.html" class="block px-4 py-2 text-white text-opacity-80 hover:bg-white hover:bg-opacity-10 rounded-lg transition duration-300 text-sm">
+                 <i class="fas fa-user-edit mr-2"></i>Author Dashboard
+              </a>
+            </div>
+          </div>
+
+        <div class="pt-3 border-t border-white border-opacity-10 mt-3 space-y-2">
+          <a href="login.html" class="block w-full bg-amber-600 hover:bg-amber-700 text-white px-4 py-3 rounded-full font-medium text-center transition duration-300 shadow-md">
+            <i class="fas fa-sign-in-alt mr-2"></i>Login
+          </a>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="mobile-rtl-toggle" class="bg-white bg-opacity-10 text-white px-4 py-3 rounded-lg font-medium text-center transition duration-300 hover:bg-opacity-20 text-sm">
+              <i class="fas fa-language mr-2"></i>RTL
+            </button>
+            <button id="mobile-theme-toggle" class="bg-white bg-opacity-10 text-white px-4 py-3 rounded-lg font-medium text-center transition duration-300 hover:bg-opacity-20 text-sm">
+              <i class="fas fa-moon mr-2 dark:hidden"></i>
+              <i class="fas fa-sun mr-2 hidden dark:inline"></i>
+              <span>Theme</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow flex items-center justify-center pt-20 relative texture-pattern">
+    
+    <div class="absolute inset-0 flex items-center justify-center opacity-5 dark:opacity-10 pointer-events-none overflow-hidden">
+      <i class="fas fa-feather-alt text-[40rem] text-stone-900 dark:text-white transform -rotate-12"></i>
+    </div>
+
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center relative z-10">
+      
+      <div class="animate-fade-in" style="animation-delay: 0.1s;">
+        <h1 class="text-9xl md:text-[12rem] font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-700 font-serif leading-none drop-shadow-sm">
+          404
+        </h1>
+      </div>
+
+      <h2 class="text-3xl md:text-5xl font-bold text-stone-900 dark:text-white font-serif mt-6 mb-4 animate-fade-in" style="animation-delay: 0.2s;">
+        Lost in the Archives
+      </h2>
+
+      <p class="text-lg text-stone-600 dark:text-stone-400 mb-10 max-w-xl mx-auto leading-relaxed animate-fade-in" style="animation-delay: 0.3s;">
+        Looks like this chapter hasn't been written yet. The manuscript you're looking for might have been removed, had its name changed, or is temporarily unavailable.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in" style="animation-delay: 0.4s;">
+        <a href="index.html" class="w-full sm:w-auto px-8 py-3.5 bg-amber-600 hover:bg-amber-700 text-white rounded-full font-medium transition duration-300 shadow-lg shadow-amber-600/30 flex items-center justify-center space-x-2">
+          <i class="fas fa-arrow-left"></i>
+          <span>Return to Homepage</span>
+        </a>
+        <a href="journal.html" class="w-full sm:w-auto px-8 py-3.5 bg-white dark:bg-stone-800 text-stone-800 dark:text-white border border-stone-200 dark:border-stone-700 hover:border-amber-500 dark:hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 rounded-full font-medium transition duration-300 flex items-center justify-center space-x-2">
+          <i class="fas fa-book-open"></i>
+          <span>Read the Journal</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
+    const html = document.documentElement;
+
+    function toggleTheme() {
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', toggleTheme);
+    }
+    if (mobileThemeToggle) {
+      mobileThemeToggle.addEventListener('click', toggleTheme);
+    }
+
+    if (localStorage.getItem('theme') === 'dark') {
+      html.classList.add('dark');
+    }
+
+    // RTL Toggle
+    const rtlToggle = document.getElementById('rtl-toggle');
+    const mobileRtlToggle = document.getElementById('mobile-rtl-toggle');
+
+    function toggleRTL() {
+      if (html.getAttribute('dir') === 'rtl') {
+        html.removeAttribute('dir');
+        localStorage.setItem('direction', 'ltr');
+      } else {
+        html.setAttribute('dir', 'rtl');
+        localStorage.setItem('direction', 'rtl');
+      }
+    }
+
+    if (rtlToggle) {
+      rtlToggle.addEventListener('click', toggleRTL);
+    }
+    if (mobileRtlToggle) {
+      mobileRtlToggle.addEventListener('click', toggleRTL);
+    }
+
+    if (localStorage.getItem('direction') === 'rtl') {
+      html.setAttribute('dir', 'rtl');
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    mobileMenuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    });
+
+    // Mobile Dropdowns
+    const mobileHomeDropdown = document.getElementById('mobile-home-dropdown');
+    const mobileHomeMenu = document.getElementById('mobile-home-menu');
+    const mobileHomeIcon = document.getElementById('mobile-home-icon');
+
+    if(mobileHomeDropdown){
+        mobileHomeDropdown.addEventListener('click', () => {
+        mobileHomeMenu.classList.toggle('hidden');
+        mobileHomeIcon.style.transform = mobileHomeMenu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+    }
+
+    const mobileDashboardDropdown = document.getElementById('mobile-dashboard-dropdown');
+    const mobileDashboardMenu = document.getElementById('mobile-dashboard-menu');
+    const mobileDashboardIcon = document.getElementById('mobile-dashboard-icon');
+
+    if(mobileDashboardDropdown){
+        mobileDashboardDropdown.addEventListener('click', () => {
+        mobileDashboardMenu.classList.toggle('hidden');
+        mobileDashboardIcon.style.transform = mobileDashboardMenu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+    }
+  </script>
+</body>
+</html>

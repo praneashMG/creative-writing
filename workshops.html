@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshops - Groww Creative</title>
+  <link rel="icon" type="image/jpeg" href="images/growwpark_logo.jpg">
+  <meta name="description" content="Join our creative writing workshops. Masterclasses in fiction, non-fiction, and screenwriting led by expert authors.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = { 
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'indigo-custom': '#312e81',
+            'paper': '#d97706', 
+            'paper-dark': '#b45309',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeInUp 0.8s ease-out; }
+
+    /* Paper/Parchment Texture Overlay */
+    .texture-pattern {
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    html { scroll-behavior: smooth; }
+    .font-serif { font-family: 'Merriweather', serif; }
+  </style>
+</head>
+<body class="font-sans antialiased transition-colors duration-300 bg-stone-50 dark:bg-stone-900">
+
+  <nav class="bg-gradient-to-r from-stone-900 via-stone-800 to-stone-900 fixed w-full top-0 z-50" style="background: linear-gradient(to right, #1c1917, #292524, #1c1917);">
+    <div class="max-w-[1400px] mx-auto nav-container px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+
+        <div class="flex-shrink-0">
+          <a href="index.html" class="flex items-center space-x-3">
+            <div class="flex flex-col">
+              <span class="text-2xl font-bold text-white nav-logo-text">Groww <span class="text-amber-500 font-serif italic">Creative</span></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="hidden xl:flex items-center justify-center flex-1 nav-menu-container mx-8">
+          <div class="flex items-center space-x-1">
+
+            <div class="relative group">
+              <button class="nav-link text-white hover:text-amber-400 font-medium transition duration-300 flex items-center space-x-1 px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-5">
+                <span class="text-sm">Home</span>
+                <i class="fas fa-chevron-down text-xs"></i>
+              </button>
+              <div class="absolute left-0 mt-2 w-48 bg-white dark:bg-stone-800 rounded-md shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2 z-50">
+                <a href="index.html" class="block px-4 py-3 text-stone-700 dark:text-stone-300 hover:bg-amber-50 dark:hover:bg-stone-700 hover:text-amber-600 transition duration-300 rounded-t-md">Home Page 1</a>
+                <a href="home-2.html" class="block px-4 py-3 text-stone-700 dark:text-stone-300 hover:bg-amber-50 dark:hover:bg-stone-700 hover:text-amber-600 transition duration-300 rounded-b-md">Home Page 2</a>
+              </div>
+            </div>
+
+            <a href="about.html" class="nav-link text-white hover:text-amber-400 font-medium transition duration-300 px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-5 text-sm">About</a>
+            <a href="services.html" class="nav-link text-white hover:text-amber-400 font-medium transition duration-300 px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-5 text-sm">Services</a>
+            <a href="workshops.html" class="nav-link text-white hover:text-amber-400 font-medium transition duration-300 px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-5 text-sm">Workshops</a>
+            <a href="journal.html" class="nav-link text-white hover:text-amber-400 font-medium transition duration-300 px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-5 text-sm">Journal</a>
+            <a href="contact.html" class="nav-link text-white hover:text-amber-400 font-medium transition duration-300 px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-5 text-sm">Contact</a>
+
+            <div class="relative group">
+              <button class="nav-link text-white hover:text-amber-400 font-medium transition duration-300 flex items-center space-x-1 px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-5">
+                <span class="text-sm">Client Portal</span>
+                <i class="fas fa-chevron-down text-xs"></i>
+              </button>
+              <div class="absolute right-0 mt-2 w-56 bg-white dark:bg-stone-800 rounded-md shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2 z-50">
+                <a href="admin-dashboard.html" class="block px-4 py-3 text-stone-700 dark:text-stone-300 hover:bg-amber-50 dark:hover:bg-stone-700 hover:text-amber-600 transition duration-300 rounded-t-md">
+                  <i class="fas fa-user-shield mr-2"></i>Admin Dashboard
+                </a>
+                <a href="user-dashboard.html" class="block px-4 py-3 text-stone-700 dark:text-stone-300 hover:bg-amber-50 dark:hover:bg-stone-700 hover:text-amber-600 transition duration-300 rounded-b-md">
+                  <i class="fas fa-user-edit mr-2"></i>Author Dashboard
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="hidden xl:flex items-center space-x-1.5 lg:space-x-2">
+          <a href="login.html" class="nav-button bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-full font-medium transition duration-300 text-sm flex items-center space-x-2 shadow-md whitespace-nowrap">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+          </a>
+          <button id="rtl-toggle" class="nav-icon-button w-10 h-10 rounded-full bg-white bg-opacity-10 hover:bg-opacity-20 flex items-center justify-center text-white transition duration-300 text-xs font-semibold" title="Toggle RTL">
+            RTL
+          </button>
+          <button id="theme-toggle" class="nav-icon-button w-10 h-10 rounded-full bg-white bg-opacity-10 hover:bg-opacity-20 flex items-center justify-center text-white transition duration-300" title="Toggle Theme">
+            <i class="fas fa-moon dark:hidden text-sm"></i>
+            <i class="fas fa-sun hidden dark:inline text-sm"></i>
+          </button>
+        </div>
+
+        <div class="xl:hidden flex items-center">
+          <button id="mobile-menu-button" class="text-white hover:text-amber-400 focus:outline-none p-3 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-300">
+            <svg class="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 6h18M3 12h18M3 18h18"></path>
+              <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden xl:hidden bg-stone-800 border-t border-white border-opacity-10">
+      <div class="px-4 pt-2 pb-4 space-y-1 max-h-[calc(100vh-80px)] overflow-y-auto">
+        
+        <div>
+          <button id="mobile-home-dropdown" class="w-full flex items-center justify-between px-4 py-3 text-white hover:bg-white hover:bg-opacity-10 rounded-lg transition duration-300">
+            <span class="text-sm font-medium">Home</span>
+            <i class="fas fa-chevron-down text-xs transition-transform duration-300" id="mobile-home-icon"></i>
+          </button>
+          <div id="mobile-home-menu" class="hidden pl-4 mt-1 space-y-1">
+            <a href="index.html" class="block px-4 py-2 text-white text-opacity-80 hover:bg-white hover:bg-opacity-10 rounded-lg transition duration-300 text-sm">Home Page 1</a>
+            <a href="home-2.html" class="block px-4 py-2 text-white text-opacity-80 hover:bg-white hover:bg-opacity-10 rounded-lg transition duration-300 text-sm">Home Page 2</a>
+          </div>
+        </div>
+
+        <a href="about.html" class="block px-4 py-3 text-white hover:bg-white hover:bg-opacity-10 rounded-lg transition duration-300 text-sm font-medium">About</a>
+        <a href="services.html" class="block px-4 py-3 text-white hover:bg-white hover:bg-opacity-10 rounded-lg transition duration-300 text-sm font-medium">Services</a>
+        <a href="workshops.html" class="block px-4 py-3 text-white hover:bg-white hover:bg-opacity-10 rounded-lg transition duration-300 text-sm font-medium">Workshops</a>
+        <a href="journal.html" class="block px-4 py-3 text-white hover:bg-white hover:bg-opacity-10 rounded-lg transition duration-300 text-sm font-medium">Journal</a>
+        <a href="contact.html" class="block px-4 py-3 text-white hover:bg-white hover:bg-opacity-10 rounded-lg transition duration-300 text-sm font-medium">Contact</a>
+
+        <div>
+            <button id="mobile-dashboard-dropdown" class="w-full flex items-center justify-between px-4 py-3 text-white hover:bg-white hover:bg-opacity-10 rounded-lg transition duration-300">
+              <span class="text-sm font-medium">Client Portal</span>
+              <i class="fas fa-chevron-down text-xs transition-transform duration-300" id="mobile-dashboard-icon"></i>
+            </button>
+            <div id="mobile-dashboard-menu" class="hidden pl-4 mt-1 space-y-1">
+              <a href="admin-dashboard.html" class="block px-4 py-2 text-white text-opacity-80 hover:bg-white hover:bg-opacity-10 rounded-lg transition duration-300 text-sm">
+                 <i class="fas fa-user-shield mr-2"></i>Admin Dashboard
+              </a>
+              <a href="user-dashboard.html" class="block px-4 py-2 text-white text-opacity-80 hover:bg-white hover:bg-opacity-10 rounded-lg transition duration-300 text-sm">
+                 <i class="fas fa-user-edit mr-2"></i>Author Dashboard
+              </a>
+            </div>
+          </div>
+
+        <div class="pt-3 border-t border-white border-opacity-10 mt-3 space-y-2">
+          <a href="login.html" class="block w-full bg-amber-600 hover:bg-amber-700 text-white px-4 py-3 rounded-full font-medium text-center transition duration-300 shadow-md">
+            <i class="fas fa-sign-out-alt mr-2"></i>Logout
+          </a>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="mobile-rtl-toggle" class="bg-white bg-opacity-10 text-white px-4 py-3 rounded-lg font-medium text-center transition duration-300 hover:bg-opacity-20 text-sm">
+              <i class="fas fa-language mr-2"></i>RTL
+            </button>
+            <button id="mobile-theme-toggle" class="bg-white bg-opacity-10 text-white px-4 py-3 rounded-lg font-medium text-center transition duration-300 hover:bg-opacity-20 text-sm">
+              <i class="fas fa-moon mr-2 dark:hidden"></i>
+              <i class="fas fa-sun mr-2 hidden dark:inline"></i>
+              <span>Theme</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <section class="relative bg-stone-900 pt-48 pb-32 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="images/wp9365423.jpg" alt="Workshops Background" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-stone-900/70"></div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+      <div class="flex flex-col items-center text-center max-w-4xl mx-auto">
+        
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-amber-500 text-sm font-semibold tracking-wide uppercase mb-8 animate-fade-in backdrop-blur-sm">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          Intensive Creative Training
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-bold text-white font-serif leading-tight mb-8 animate-fade-in" style="animation-delay: 0.1s;">
+          Refine Your <br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Writing Voice</span>
+        </h1>
+        
+        <p class="text-xl text-stone-300 mb-10 leading-relaxed max-w-2xl mx-auto animate-fade-in" style="animation-delay: 0.2s;">
+          Join our expert-led workshops. From fiction fundamentals to screenwriting masterclasses, we provide the space and guidance to help you flourish.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 animate-fade-in" style="animation-delay: 0.3s;">
+          <a href="#calendar" class="px-8 py-4 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-bold transition-all duration-300 shadow-lg shadow-amber-900/20 hover:shadow-amber-600/40 transform hover:-translate-y-1 flex items-center justify-center gap-2">
+            View Calendar <i class="fas fa-calendar-alt"></i>
+          </a>
+          <a href="#contact" class="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-lg font-bold transition-all duration-300 backdrop-blur-sm transform hover:-translate-y-1 flex items-center justify-center gap-2">
+            Request Info <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <section id="calendar" class="py-24 bg-white dark:bg-stone-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="text-amber-600 font-bold tracking-widest text-sm uppercase">Calendar</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-stone-900 dark:text-white mt-2 font-serif">Upcoming Workshops</h2>
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        
+        <div class="bg-stone-50 dark:bg-stone-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border border-stone-200 dark:border-stone-700 group">
+          <div class="h-48 overflow-hidden relative">
+             <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+             <div class="absolute top-4 right-4 bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">Nov 15</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-stone-900 dark:text-white mb-2">The Art of Storytelling</h3>
+            <p class="text-stone-600 dark:text-stone-400 text-sm mb-4">Learn the fundamentals of narrative arcs and character development in this intensive weekend course.</p>
+            <div class="flex justify-between items-center border-t border-stone-200 dark:border-stone-700 pt-4">
+               <span class="text-stone-900 dark:text-white font-bold">$199</span>
+               <a href="#" class="text-amber-600 hover:text-amber-700 font-semibold text-sm">Book Now <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-stone-50 dark:bg-stone-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border border-stone-200 dark:border-stone-700 group">
+          <div class="h-48 overflow-hidden relative">
+             <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+             <div class="absolute top-4 right-4 bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">Nov 22</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-stone-900 dark:text-white mb-2">Digital Copywriting</h3>
+            <p class="text-stone-600 dark:text-stone-400 text-sm mb-4">Master the art of writing for the web, from SEO basics to persuasive landing page copy.</p>
+            <div class="flex justify-between items-center border-t border-stone-200 dark:border-stone-700 pt-4">
+               <span class="text-stone-900 dark:text-white font-bold">$149</span>
+               <a href="#" class="text-amber-600 hover:text-amber-700 font-semibold text-sm">Book Now <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-stone-50 dark:bg-stone-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border border-stone-200 dark:border-stone-700 group">
+          <div class="h-48 overflow-hidden relative">
+             <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+             <div class="absolute top-4 right-4 bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">Dec 05</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-stone-900 dark:text-white mb-2">Screenwriting 101</h3>
+            <p class="text-stone-600 dark:text-stone-400 text-sm mb-4">Transform your idea into a screenplay. Covers formatting, dialogue, and scene setting.</p>
+            <div class="flex justify-between items-center border-t border-stone-200 dark:border-stone-700 pt-4">
+               <span class="text-stone-900 dark:text-white font-bold">$249</span>
+               <a href="#" class="text-amber-600 hover:text-amber-700 font-semibold text-sm">Book Now <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-stone-50 dark:bg-stone-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border border-stone-200 dark:border-stone-700 group">
+          <div class="h-48 overflow-hidden relative">
+             <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+             <div class="absolute top-4 right-4 bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">Dec 12</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-stone-900 dark:text-white mb-2">Poetry for Beginners</h3>
+            <p class="text-stone-600 dark:text-stone-400 text-sm mb-4">Explore rhythm, rhyme, and free verse. Perfect for finding your poetic voice.</p>
+            <div class="flex justify-between items-center border-t border-stone-200 dark:border-stone-700 pt-4">
+               <span class="text-stone-900 dark:text-white font-bold">$129</span>
+               <a href="#" class="text-amber-600 hover:text-amber-700 font-semibold text-sm">Book Now <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-stone-50 dark:bg-stone-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border border-stone-200 dark:border-stone-700 group">
+          <div class="h-48 overflow-hidden relative">
+             <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+             <div class="absolute top-4 right-4 bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">Dec 19</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-stone-900 dark:text-white mb-2">Freelance Writing</h3>
+            <p class="text-stone-600 dark:text-stone-400 text-sm mb-4">How to pitch editors, manage clients, and build a sustainable career.</p>
+            <div class="flex justify-between items-center border-t border-stone-200 dark:border-stone-700 pt-4">
+               <span class="text-stone-900 dark:text-white font-bold">$179</span>
+               <a href="#" class="text-amber-600 hover:text-amber-700 font-semibold text-sm">Book Now <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-stone-50 dark:bg-stone-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border border-stone-200 dark:border-stone-700 group">
+          <div class="h-48 overflow-hidden relative">
+             <img src="https://images.unsplash.com/photo-1542435503-956c469947f6?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+             <div class="absolute top-4 right-4 bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">Jan 08</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-stone-900 dark:text-white mb-2">Editing 101</h3>
+            <p class="text-stone-600 dark:text-stone-400 text-sm mb-4">Self-editing techniques to polish your manuscript before submission.</p>
+            <div class="flex justify-between items-center border-t border-stone-200 dark:border-stone-700 pt-4">
+               <span class="text-stone-900 dark:text-white font-bold">$159</span>
+               <a href="#" class="text-amber-600 hover:text-amber-700 font-semibold text-sm">Book Now <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 bg-stone-50 dark:bg-stone-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="space-y-6">
+           <span class="text-amber-600 font-bold tracking-widest text-sm uppercase">Premium Courses</span>
+           <h2 class="text-3xl md:text-5xl font-bold text-stone-900 dark:text-white font-serif leading-tight">
+             Master the Craft with <br> Exclusive Masterclasses
+           </h2>
+           <p class="text-stone-600 dark:text-stone-400 text-lg leading-relaxed">
+             Go beyond the basics with our deep-dive masterclasses. These multi-week programs are designed for serious writers looking to publish.
+           </p>
+           
+           <div class="space-y-4 pt-4">
+             <div class="flex items-center p-4 bg-white dark:bg-stone-900 rounded-xl shadow-sm hover:shadow-md transition">
+               <div class="w-12 h-12 rounded-full bg-amber-100 dark:bg-stone-800 flex items-center justify-center text-amber-600 mr-4">
+                 <i class="fas fa-feather-alt"></i>
+               </div>
+               <div>
+                 <h4 class="font-bold text-stone-900 dark:text-white">Advanced Fiction</h4>
+                 <p class="text-xs text-stone-500">12 Weeks • Critique Groups</p>
+               </div>
+             </div>
+             
+             <div class="flex items-center p-4 bg-white dark:bg-stone-900 rounded-xl shadow-sm hover:shadow-md transition">
+               <div class="w-12 h-12 rounded-full bg-amber-100 dark:bg-stone-800 flex items-center justify-center text-amber-600 mr-4">
+                 <i class="fas fa-book"></i>
+               </div>
+               <div>
+                 <h4 class="font-bold text-stone-900 dark:text-white">Non-Fiction & Memoir</h4>
+                 <p class="text-xs text-stone-500">8 Weeks • Proposal Writing</p>
+               </div>
+             </div>
+
+             <div class="flex items-center p-4 bg-white dark:bg-stone-900 rounded-xl shadow-sm hover:shadow-md transition">
+               <div class="w-12 h-12 rounded-full bg-amber-100 dark:bg-stone-800 flex items-center justify-center text-amber-600 mr-4">
+                 <i class="fas fa-video"></i>
+               </div>
+               <div>
+                 <h4 class="font-bold text-stone-900 dark:text-white">Screenwriting Lab</h4>
+                 <p class="text-xs text-stone-500">10 Weeks • Industry Pitching</p>
+               </div>
+             </div>
+           </div>
+        </div>
+
+        <div class="relative">
+           <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white dark:border-stone-800">
+             <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1000&auto=format&fit=crop" alt="Masterclass" class="w-full h-auto object-cover">
+             <div class="absolute inset-0 bg-stone-900/20"></div>
+             <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-stone-900 to-transparent">
+               <span class="text-amber-400 font-bold tracking-widest text-xs uppercase mb-1 block">Featured</span>
+               <h3 class="text-2xl font-bold text-white font-serif">The Novelist's Journey</h3>
+               <p class="text-stone-300 text-sm mt-2">Starts January 15th</p>
+             </div>
+           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 bg-white dark:bg-stone-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-stone-900 dark:text-white font-serif mb-4">Meet Our Guest Speakers</h2>
+        <p class="text-stone-600 dark:text-stone-400 max-w-2xl mx-auto">Learn from bestselling authors and industry veterans who have walked the path before you.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        
+        <div class="text-center group">
+          <div class="w-32 h-32 mx-auto rounded-full overflow-hidden mb-4 border-4 border-stone-100 dark:border-stone-800 group-hover:border-amber-500 transition-colors duration-300">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=300" alt="Speaker" class="w-full h-full object-cover">
+          </div>
+          <h4 class="text-lg font-bold text-stone-900 dark:text-white">Elena Miles</h4>
+          <p class="text-amber-600 text-xs uppercase tracking-wide font-bold">Fiction Author</p>
+        </div>
+
+        <div class="text-center group">
+          <div class="w-32 h-32 mx-auto rounded-full overflow-hidden mb-4 border-4 border-stone-100 dark:border-stone-800 group-hover:border-amber-500 transition-colors duration-300">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=300" alt="Speaker" class="w-full h-full object-cover">
+          </div>
+          <h4 class="text-lg font-bold text-stone-900 dark:text-white">David Chen</h4>
+          <p class="text-amber-600 text-xs uppercase tracking-wide font-bold">Journalist</p>
+        </div>
+
+        <div class="text-center group">
+          <div class="w-32 h-32 mx-auto rounded-full overflow-hidden mb-4 border-4 border-stone-100 dark:border-stone-800 group-hover:border-amber-500 transition-colors duration-300">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300" alt="Speaker" class="w-full h-full object-cover">
+          </div>
+          <h4 class="text-lg font-bold text-stone-900 dark:text-white">Sarah Jenkins</h4>
+          <p class="text-amber-600 text-xs uppercase tracking-wide font-bold">Screenwriter</p>
+        </div>
+
+        <div class="text-center group">
+          <div class="w-32 h-32 mx-auto rounded-full overflow-hidden mb-4 border-4 border-stone-100 dark:border-stone-800 group-hover:border-amber-500 transition-colors duration-300">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=300" alt="Speaker" class="w-full h-full object-cover">
+          </div>
+          <h4 class="text-lg font-bold text-stone-900 dark:text-white">Marcus Ray</h4>
+          <p class="text-amber-600 text-xs uppercase tracking-wide font-bold">Publisher</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 bg-stone-900 text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold font-serif mb-4">Past Workshop Highlights</h2>
+        <p class="text-stone-400">See what our community has achieved together.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-stone-800 p-8 rounded-2xl border border-stone-700 text-center">
+           <div class="text-amber-500 text-4xl mb-4"><i class="fas fa-book-open"></i></div>
+           <h3 class="text-4xl font-bold mb-2">50+</h3>
+           <p class="text-stone-400 text-sm uppercase tracking-wide">Books Published</p>
+        </div>
+        <div class="bg-stone-800 p-8 rounded-2xl border border-stone-700 text-center">
+           <div class="text-amber-500 text-4xl mb-4"><i class="fas fa-users"></i></div>
+           <h3 class="text-4xl font-bold mb-2">2,000+</h3>
+           <p class="text-stone-400 text-sm uppercase tracking-wide">Students Trained</p>
+        </div>
+        <div class="bg-stone-800 p-8 rounded-2xl border border-stone-700 text-center">
+           <div class="text-amber-500 text-4xl mb-4"><i class="fas fa-award"></i></div>
+           <h3 class="text-4xl font-bold mb-2">15</h3>
+           <p class="text-stone-400 text-sm uppercase tracking-wide">Award Winners</p>
+        </div>
+      </div>
+
+      <div class="mt-16 text-center">
+        <blockquote class="text-xl md:text-2xl font-serif italic text-stone-300 max-w-3xl mx-auto leading-relaxed">
+          "The workshop at Groww Creative wasn't just a class; it was the catalyst that finally got my novel out of my head and onto the page."
+        </blockquote>
+        <cite class="block mt-6 font-bold text-amber-500 not-italic">- Jessica M., Alumni</cite>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="py-24 bg-stone-50 dark:bg-stone-950">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white dark:bg-stone-800 rounded-3xl shadow-2xl overflow-hidden border border-stone-200 dark:border-stone-700">
+        <div class="grid md:grid-cols-2">
+          
+          <div class="p-10 md:p-12">
+            <h2 class="text-3xl font-bold text-stone-900 dark:text-white font-serif mb-2">Reserve Your Spot</h2>
+            <p class="text-stone-600 dark:text-stone-400 mb-8 text-sm">Spaces are limited. Fill out the form below to register for an upcoming session.</p>
+            
+            <form class="space-y-4">
+              <div>
+                <label class="block text-stone-700 dark:text-stone-300 text-xs font-bold uppercase mb-2">Full Name</label>
+                <input type="text" class="w-full px-4 py-3 bg-stone-100 dark:bg-stone-900 border border-stone-300 dark:border-stone-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 dark:text-white" placeholder="John Doe">
+              </div>
+              <div>
+                <label class="block text-stone-700 dark:text-stone-300 text-xs font-bold uppercase mb-2">Email Address</label>
+                <input type="email" class="w-full px-4 py-3 bg-stone-100 dark:bg-stone-900 border border-stone-300 dark:border-stone-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 dark:text-white" placeholder="john@example.com">
+              </div>
+              <div>
+                <label class="block text-stone-700 dark:text-stone-300 text-xs font-bold uppercase mb-2">Select Workshop</label>
+                <select class="w-full px-4 py-3 bg-stone-100 dark:bg-stone-900 border border-stone-300 dark:border-stone-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 dark:text-white">
+                  <option>The Art of Storytelling</option>
+                  <option>Digital Copywriting</option>
+                  <option>Screenwriting 101</option>
+                  <option>Masterclass: Novelist's Journey</option>
+                </select>
+              </div>
+              <button class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-4 rounded-lg transition duration-300 shadow-lg mt-4">
+                Confirm Registration
+              </button>
+            </form>
+          </div>
+
+          <div class="hidden md:block relative">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-stone-900/40"></div>
+            <div class="absolute bottom-8 left-8 right-8 text-white">
+              <h3 class="text-xl font-bold font-serif mb-2">"Creativity takes courage."</h3>
+              <p class="text-sm opacity-90">- Henri Matisse</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="bg-stone-900 text-white pt-20 pb-10 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        
+        <div>
+          <h3 class="text-2xl font-bold mb-4">Groww <span class="text-amber-500 font-serif italic">Creative</span></h3>
+          <p class="text-stone-400 mb-6 leading-relaxed">
+            Crafting beautiful, functional stories that inspire. From master classes to custom ghostwriting, we bring excellence to every word.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 bg-white/10 hover:bg-amber-600 rounded-full flex items-center justify-center transition-colors duration-300">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 hover:bg-amber-600 rounded-full flex items-center justify-center transition-colors duration-300">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 hover:bg-amber-600 rounded-full flex items-center justify-center transition-colors duration-300">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 hover:bg-amber-600 rounded-full flex items-center justify-center transition-colors duration-300">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xl font-bold mb-6">Explore</h4>
+          <ul class="space-y-3">
+            <li><a href="index.html" class="text-stone-400 hover:text-amber-400 transition-colors duration-300">Home</a></li>
+            <li><a href="about.html" class="text-stone-400 hover:text-amber-400 transition-colors duration-300">About Us</a></li>
+            <li><a href="services.html" class="text-stone-400 hover:text-amber-400 transition-colors duration-300">Services</a></li>
+            <li><a href="workshops.html" class="text-stone-400 hover:text-amber-400 transition-colors duration-300">Workshops</a></li>
+            <li><a href="journal.html" class="text-stone-400 hover:text-amber-400 transition-colors duration-300">The Journal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xl font-bold mb-6">Support</h4>
+          <ul class="space-y-3">
+            <li><a href="faq.html" class="text-stone-400 hover:text-amber-400 transition-colors duration-300">FAQ</a></li>
+            <li><a href="contact.html" class="text-stone-400 hover:text-amber-400 transition-colors duration-300">Contact Support</a></li>
+            <li><a href="user-dashboard.html" class="text-stone-400 hover:text-amber-400 transition-colors duration-300">Author Login</a></li>
+            <li><a href="admin-dashboard.html" class="text-stone-400 hover:text-amber-400 transition-colors duration-300">Admin Login</a></li>
+            <li><a href="#" class="text-stone-400 hover:text-amber-400 transition-colors duration-300">Submission Guidelines</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xl font-bold mb-6">Visit Studio</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start">
+              <i class="fas fa-map-marker-alt text-amber-500 mt-1 mr-3"></i>
+              <span class="text-stone-400">Suite 45, Writers Block, Salem, Tamil Nadu, India</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone text-amber-500 mr-3"></i>
+              <a href="tel:+919876543210" class="text-stone-400 hover:text-amber-400 transition-colors">+91 98765 43210</a>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope text-amber-500 mr-3"></i>
+              <a href="mailto:editor@growwcreative.com" class="text-stone-400 hover:text-amber-400 transition-colors">editor@growwcreative.com</a>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-clock text-amber-500 mr-3"></i>
+              <span class="text-stone-400">Mon - Fri: 9AM - 6PM</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t border-stone-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-stone-500 text-sm mb-4 md:mb-0">
+          © 2026 Groww Creative. All rights reserved.
+        </p>
+        <div class="flex space-x-6">
+          <a href="#" class="text-stone-500 hover:text-amber-400 text-sm transition-colors duration-300">Privacy Policy</a>
+          <a href="#" class="text-stone-500 hover:text-amber-400 text-sm transition-colors duration-300">Terms of Service</a>
+          <a href="#" class="text-stone-500 hover:text-amber-400 text-sm transition-colors duration-300">Cookie Policy</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // Theme Toggle - Desktop & Mobile
+    const themeToggle = document.getElementById('theme-toggle');
+    const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
+    const html = document.documentElement;
+
+    function toggleTheme() {
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+
+    if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+    if (mobileThemeToggle) mobileThemeToggle.addEventListener('click', toggleTheme);
+
+    if (localStorage.getItem('theme') === 'dark') {
+      html.classList.add('dark');
+    }
+
+    // RTL Toggle
+    const rtlToggle = document.getElementById('rtl-toggle');
+    const mobileRtlToggle = document.getElementById('mobile-rtl-toggle');
+
+    function toggleRTL() {
+      if (html.getAttribute('dir') === 'rtl') {
+        html.removeAttribute('dir');
+        localStorage.setItem('direction', 'ltr');
+      } else {
+        html.setAttribute('dir', 'rtl');
+        localStorage.setItem('direction', 'rtl');
+      }
+    }
+
+    if (rtlToggle) rtlToggle.addEventListener('click', toggleRTL);
+    if (mobileRtlToggle) mobileRtlToggle.addEventListener('click', toggleRTL);
+
+    if (localStorage.getItem('direction') === 'rtl') {
+      html.setAttribute('dir', 'rtl');
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    mobileMenuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    });
+
+    // Mobile Dropdowns
+    const mobileHomeDropdown = document.getElementById('mobile-home-dropdown');
+    const mobileHomeMenu = document.getElementById('mobile-home-menu');
+    const mobileHomeIcon = document.getElementById('mobile-home-icon');
+
+    if(mobileHomeDropdown){
+        mobileHomeDropdown.addEventListener('click', () => {
+        mobileHomeMenu.classList.toggle('hidden');
+        mobileHomeIcon.style.transform = mobileHomeMenu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+    }
+
+    const mobileDashboardDropdown = document.getElementById('mobile-dashboard-dropdown');
+    const mobileDashboardMenu = document.getElementById('mobile-dashboard-menu');
+    const mobileDashboardIcon = document.getElementById('mobile-dashboard-icon');
+
+    if(mobileDashboardDropdown){
+        mobileDashboardDropdown.addEventListener('click', () => {
+        mobileDashboardMenu.classList.toggle('hidden');
+        mobileDashboardIcon.style.transform = mobileDashboardMenu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+    }
+
+    // Active Link Highlighting
+    document.addEventListener('DOMContentLoaded', () => {
+      const currentPage = window.location.pathname.split("/").pop() || 'workshops.html'; 
+      const navLinks = document.querySelectorAll('.nav-menu-container a');
+
+      navLinks.forEach(link => {
+        const linkHref = link.getAttribute('href');
+        if (linkHref === currentPage) {
+          if (link.classList.contains('nav-link')) {
+            link.classList.remove('text-white');
+            link.classList.add('text-amber-500', 'bg-white', 'bg-opacity-10');
+          } else {
+            link.classList.add('text-amber-600', 'font-semibold', 'bg-amber-50', 'dark:bg-stone-700');
+            const parentGroup = link.closest('.group');
+            if (parentGroup) {
+              const parentButton = parentGroup.querySelector('button');
+              if (parentButton) {
+                parentButton.classList.remove('text-white');
+                parentButton.classList.add('text-amber-500', 'bg-white', 'bg-opacity-10');
+              }
+            }
+          }
+        }
+      });
+      
+      const mobileLinks = document.querySelectorAll('#mobile-menu a');
+      mobileLinks.forEach(link => {
+         if (link.getAttribute('href') === currentPage) {
+             link.classList.add('text-amber-500', 'bg-white', 'bg-opacity-10');
+             link.classList.remove('text-opacity-80'); 
+         }
+      });
+    });
+  </script>
+</body>
+</html>
